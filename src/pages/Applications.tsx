@@ -88,8 +88,8 @@ export default function Applications() {
           className="applications-hero"
         >
           <Box>
-            <Typography className="eyebrow">Job search workspace</Typography>
-            <Typography variant="h1">Your next move, in motion.</Typography>
+            {/* <Typography className="eyebrow">Job search workspace</Typography> */}
+            <Typography variant="h1">Hello, {user?.displayName}</Typography>
             <Typography className="hero-copy">
               Track every opportunity and keep momentum from application to
               offer.

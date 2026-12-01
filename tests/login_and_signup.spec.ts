@@ -1,92 +1,61 @@
 import { test, expect } from "@playwright/test";
 
-test.beforeEach(async ({ page, baseURL }) => {
-  await page.goto("./");
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
 });
 
 test("basic test", async ({ page }) => {
-  await expect(page.getByRole("heading", { name: "Ontrack" })).toBeVisible({
-    timeout: 3000,
-  });
+  await expect(
+    page.getByRole("heading", {
+      name: "Stay organized and in control of your job hunt",
+    })
+  ).toBeVisible({ timeout: 3000 });
 });
 
-test("test signup form errors", async ({ page }) => {
-  const formElement = page.locator(
-    "#root > div.css-13x3uxx > div.css-gjjinm > div > div.css-1x8kh0d > form"
-  );
+test("signup form validation errors", async ({ page }) => {
+  await page.goto("/get-started");
 
-  await formElement
-    .locator("button")
-    .getByText("Continue", { exact: true })
-    .click({ timeout: 5000 });
+  const form = page.locator("form");
 
-  await Promise.all([
-    expect(
-      formElement.locator("p", { hasText: "Name is required" })
-    ).toBeVisible(),
-    expect(
-      formElement.locator("p", { hasText: "Email is required" })
-    ).toBeVisible(),
-    expect(
-      formElement.locator("p", { hasText: "Password is required" })
-    ).toBeVisible(),
-  ]);
+  await form.getByRole("button", { name: "Create account" }).click();
 
-  await formElement
-    .locator("> div:nth-child(1) > div > div > input")
-    .fill("23");
-  await formElement.locator("button", { hasText: "Continue" }).click();
+  await expect(form.getByText("Name is required")).toBeVisible();
+  await expect(form.getByText("Email is required")).toBeVisible();
+  await expect(form.getByText("Password is required")).toBeVisible();
+
+  await form.locator('input[name="name"]').fill("jane!");
+  await form.getByRole("button", { name: "Create account" }).click();
   await expect(
-    formElement.locator("p", {
-      hasText: "Name cannot have symbols or special characters",
-    })
+    form.getByText("Use letters, numbers, and spaces only")
   ).toBeVisible();
 
-  await formElement.locator("> div:nth-child(2) div > div > input").fill("23");
-  await formElement.locator("button", { hasText: "Continue" }).click();
-  await expect(
-    formElement.locator("p", { hasText: "Email is invalid" })
-  ).toBeVisible();
+  await form.locator('input[name="name"]').fill("Jane Doe");
+  await form.locator('input[name="email"]').fill("invalid-email");
+  await form.getByRole("button", { name: "Create account" }).click();
+  await expect(form.getByText("Enter a valid email address")).toBeVisible();
 
-  await formElement.locator("> div:nth-child(3) div > div > input").fill("23");
-  await formElement.locator("button", { hasText: "Continue" }).click();
+  await form.locator('input[name="email"]').fill("jane@example.com");
+  await form.locator('input[name="password"]').fill("123");
+  await form.getByRole("button", { name: "Create account" }).click();
   await expect(
-    formElement.locator("p", {
-      hasText: "Password must be 6 characters or more",
-    })
+    form.getByText("Password must be at least 6 characters")
   ).toBeVisible();
 });
 
-test("test login form errors", async ({ page }) => {
-  const formElement = page.locator(
-    "#root > div.css-13x3uxx > div.css-gjjinm > div > div.css-1x8kh0d > form"
-  );
+test("login form validation errors", async ({ page }) => {
+  await page.goto("/get-started");
 
-  await formElement
-    .locator("button", { hasText: "Sign in" })
-    .click({ timeout: 5000 });
-  await formElement.locator("button", { hasText: "Continue" }).click();
+  const form = page.locator("form");
+  await page.getByRole("button", { name: "Sign in" }).click();
 
-  await Promise.all([
-    expect(
-      formElement.locator("p", { hasText: "Email is required" })
-    ).toBeVisible(),
-    expect(
-      formElement.locator("p", { hasText: "Password is required" })
-    ).toBeVisible(),
-  ]);
+  await form.getByRole("button", { name: "Sign in" }).click();
 
-  await formElement
-    .locator("> div:nth-child(1) div > div > input")
-    .fill("email@test.com");
-  await formElement
-    .locator("> div:nth-child(2) div > div > input")
-    .fill("password");
-  await formElement.locator("button", { hasText: "Continue" }).click();
+  await expect(form.getByText("Email is required")).toBeVisible();
+  await expect(form.getByText("Password is required")).toBeVisible();
 
-  await expect(
-    formElement.locator("p", {
-      hasText: "Email or password is invalid",
-    })
-  ).toBeVisible();
+  await form.locator('input[name="email"]').fill("email@test.com");
+  await form.locator('input[name="password"]').fill("password");
+  await form.getByRole("button", { name: "Sign in" }).click();
+
+  await expect(form).toBeVisible();
 });

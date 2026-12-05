@@ -16,8 +16,6 @@ import { ThemeProvider } from "./context/ThemeContext";
 const Layout = lazy(() => import("./components/Layout"));
 const Home = lazy(() => import("./pages/Home"));
 const Applications = lazy(() => import("./pages/Applications"));
-const Dashboard = lazy(() => import("./pages/Dashboard"));
-const GetStarted = lazy(() => import("./pages/GetStarted"));
 
 export default function App() {
   return (
@@ -28,10 +26,8 @@ export default function App() {
             <Router>
               <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/get-started" index element={<GetStarted />} />
                 <Route element={<Layout />}>
                   <Route path="applications" element={<Applications />} />
-                  <Route path="dashboard" element={<Dashboard />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Route>
               </Routes>

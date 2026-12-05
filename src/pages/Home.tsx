@@ -1,16 +1,22 @@
-import { Box, Typography, useTheme } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { BaseButton } from "../components/buttons";
 import { Link, Navigate } from "react-router-dom";
 import { useWindowDimensions } from "../hooks";
 import { AuthContext } from "../context/AuthContext";
-import { useContext } from "react";
+import { useContext, useState } from "react";
+import GetStarted from "./GetStarted";
 
 export default function Home() {
   const { width } = useWindowDimensions();
   const { user } = useContext(AuthContext);
+  const [clicked, setClicked] = useState(false);
 
   if (user) {
     return <Navigate to="/applications" replace />;
+  }
+
+  if (clicked) {
+    return <GetStarted onClick={() => setClicked((clicked) => !clicked)} />;
   }
 
   return (
@@ -56,18 +62,19 @@ export default function Home() {
               >
                 Ontrack lets you manage every application in one place.
               </Typography>
-              <Link to="/get-started">
-                <BaseButton
-                  sx={{
-                    fontWeight: 600,
-                    fontSize: 18,
-                    padding: "12px 32px",
-                    marginBottom: 3.5,
-                  }}
-                >
-                  Get started
-                </BaseButton>
-              </Link>
+              {/* <Link to="/login"> */}
+              <BaseButton
+                onClick={() => setClicked((clicked) => !clicked)}
+                sx={{
+                  fontWeight: 600,
+                  fontSize: 18,
+                  padding: "12px 32px",
+                  marginBottom: 3.5,
+                }}
+              >
+                Get started
+              </BaseButton>
+              {/* </Link> */}
             </Box>
             <Box width={350}>
               <Box
@@ -108,18 +115,19 @@ export default function Home() {
             >
               Ontrack lets you manage every application in one place.
             </Typography>
-            <Link to="/get-started">
-              <BaseButton
-                sx={{
-                  fontWeight: 600,
-                  fontSize: 18,
-                  padding: "12px 32px",
-                  marginBottom: 3.5,
-                }}
-              >
-                Get started
-              </BaseButton>
-            </Link>
+            {/* <Link to="/login"> */}
+            <BaseButton
+              onClick={() => setClicked((clicked) => !clicked)}
+              sx={{
+                fontWeight: 600,
+                fontSize: 18,
+                padding: "12px 32px",
+                marginBottom: 3.5,
+              }}
+            >
+              Get started
+            </BaseButton>
+            {/* </Link> */}
           </Box>
           <Box>
             <Box

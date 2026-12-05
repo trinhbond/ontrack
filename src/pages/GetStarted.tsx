@@ -5,7 +5,7 @@ import { Link, Navigate } from "react-router-dom";
 import { LoginForm, SignupForm } from "../components/forms/auth";
 import { AuthContext } from "../context/AuthContext";
 
-export default function GetStarted() {
+export default function GetStarted({ onClick }: { onClick: () => void }) {
   const [isLogin, setIsLogin] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const { user } = useContext(AuthContext);
@@ -59,6 +59,7 @@ export default function GetStarted() {
             })}
           >
             <Box
+              onClick={onClick}
               component="img"
               src={
                 theme.palette.mode === "dark"

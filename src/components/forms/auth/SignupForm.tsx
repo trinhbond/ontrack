@@ -2,17 +2,15 @@ import { IconButton, InputAdornment, Stack, Typography } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { useRef } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { auth } from "../../../config/firebase";
 import { getAuthErrorMessage } from "../../../lib/auth";
 import {} from "../../../lib/profilePhoto";
-import { toastMessage } from "../../../utils";
 import { FormContainer } from "../../FormContainer";
 import { TextInput } from "../../TextInput";
 import { BaseButton, TextButton } from "../../buttons";
 import FormField from "../FormField";
-import PhotoInput from "../PhotoInput";
 
 type SignupValues = {
   name: string;
@@ -127,28 +125,6 @@ export default function SignupForm({
           })}
         />
       </FormField>
-
-      {/* <FormField label="Profile photo" error={errors.photo?.message} optional>
-        <Controller
-          control={control}
-          name="photo"
-          rules={{
-            validate: (files) => {
-              const image = files?.[0];
-              return image ? validateProfilePhoto(image) || true : true;
-            },
-          }}
-          render={({ field: { onChange, ref } }) => (
-            <PhotoInput
-              inputRef={ref}
-              error={Boolean(errors.photo)}
-              onChange={(event) =>
-                onChange((event.target as HTMLInputElement).files)
-              }
-            />
-          )}
-        />
-      </FormField> */}
 
       <BaseButton type="submit" fullWidth disabled={isSubmitting}>
         {isSubmitting ? "Creating account…" : "Create account"}

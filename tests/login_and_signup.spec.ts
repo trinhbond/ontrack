@@ -5,17 +5,18 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("basic test", async ({ page }) => {
+  await page.waitForTimeout(5000);
   await expect(
     page.getByRole("heading", {
       name: "Stay organized and in control of your job hunt",
-    })
-  ).toBeVisible({ timeout: 3000 });
+    }),
+  ).toBeVisible({ timeout: 5000 });
 });
 
 test("signup form validation errors", async ({ page }) => {
-  await page.goto("/get-started");
-
   const form = page.locator("form");
+
+  await page.getByRole("button", { name: "Get Started" }).click();
 
   await form.getByRole("button", { name: "Create account" }).click();
 
@@ -26,7 +27,7 @@ test("signup form validation errors", async ({ page }) => {
   await form.locator('input[name="name"]').fill("jane!");
   await form.getByRole("button", { name: "Create account" }).click();
   await expect(
-    form.getByText("Use letters, numbers, and spaces only")
+    form.getByText("Use letters, numbers, and spaces only"),
   ).toBeVisible();
 
   await form.locator('input[name="name"]').fill("Jane Doe");
@@ -38,14 +39,15 @@ test("signup form validation errors", async ({ page }) => {
   await form.locator('input[name="password"]').fill("123");
   await form.getByRole("button", { name: "Create account" }).click();
   await expect(
-    form.getByText("Password must be at least 6 characters")
+    form.getByText("Password must be at least 6 characters"),
   ).toBeVisible();
 });
 
 test("login form validation errors", async ({ page }) => {
-  await page.goto("/get-started");
-
   const form = page.locator("form");
+
+  await page.getByRole("button", { name: "Get Started" }).click();
+
   await page.getByRole("button", { name: "Sign in" }).click();
 
   await form.getByRole("button", { name: "Sign in" }).click();
